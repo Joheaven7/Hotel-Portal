@@ -54,14 +54,14 @@ export const DEFAULT_ROLE_PERMISSIONS = {
 
 export const usePermissions = () => {
   const user = useAuthStore(s => s.user);
-  
+
   const hasPermission = (permission) => {
     if (user?.role === 'SUPER_ADMIN') return true;
-    
+
     const perms = user?.permissions?.length > 0
       ? user.permissions
       : DEFAULT_ROLE_PERMISSIONS[user?.role] || [];
-      
+
     if (perms.includes('*')) return true;
     return perms.includes(permission);
   };
@@ -73,6 +73,6 @@ export const usePermissions = () => {
   const hasAllPermissions = (permissions = []) => {
     return permissions.every(p => hasPermission(p));
   };
-  
+
   return { hasPermission, hasAnyPermission, hasAllPermissions };
 };
