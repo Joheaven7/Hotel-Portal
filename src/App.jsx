@@ -1,51 +1,51 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { useAuthStore } from '../../frontend/src/store/authStore';
-import { setupSocketConnection, disconnectSocket } from '../../frontend/src/services/socket';
-import ToastProvider from '../../frontend/src/components/ToastProvider';
+import { useAuthStore } from './store/authStore';
+import { setupSocketConnection, disconnectSocket } from './services/socket';
+import ToastProvider from './components/ToastProvider';
 
 // ── Pages ──────────────────────────────────────────────────────────────
-import LoginPage from '../../frontend/src/pages/LoginPage';
-import NotFoundPage from '../../frontend/src/pages/NotFoundPage';
+import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 // Dashboards
-const SuperAdminDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/SuperAdminDashboard'));
-const AdminDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/AdminDashboard'));
-const ManagerDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/ManagerDashboard'));
-const AccountantDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/AccountantDashboard'));
-const StaffDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/StaffDashboard'));
-const HRDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/HRDashboard'));
-const ProfilePage = React.lazy(() => import('../../frontend/src/pages/ProfilePage'));
+const SuperAdminDashboard = React.lazy(() => import('./pages/dashboards/SuperAdminDashboard'));
+const AdminDashboard = React.lazy(() => import('./pages/dashboards/AdminDashboard'));
+const ManagerDashboard = React.lazy(() => import('./pages/dashboards/ManagerDashboard'));
+const AccountantDashboard = React.lazy(() => import('./pages/dashboards/AccountantDashboard'));
+const StaffDashboard = React.lazy(() => import('./pages/dashboards/StaffDashboard'));
+const HRDashboard = React.lazy(() => import('./pages/dashboards/HRDashboard'));
+const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 
 // Management pages
-const RoomsPage = React.lazy(() => import('../../frontend/src/pages/RoomsPage'));
-const HallsPage = React.lazy(() => import('../../frontend/src/pages/HallsPage'));
-const RoomTypesPage = React.lazy(() => import('../../frontend/src/pages/RoomTypesPage'));
-const HallTypesPage = React.lazy(() => import('../../frontend/src/pages/HallTypesPage'));
-const ReservationsPage = React.lazy(() => import('../../frontend/src/pages/ReservationsPage'));
-const PaymentsPage = React.lazy(() => import('../../frontend/src/pages/PaymentsPage'));
-const PayrollPage = React.lazy(() => import('../../frontend/src/pages/PayrollPage'));
-const MaintenancePage = React.lazy(() => import('../../frontend/src/pages/MaintenancePage'));
-const UsersPage = React.lazy(() => import('../../frontend/src/pages/UsersPage'));
-const DepartmentsPage = React.lazy(() => import('../../frontend/src/pages/DepartmentsPage'));
-const RolesPage = React.lazy(() => import('../../frontend/src/pages/RolesPage'));
-const PermissionsPage = React.lazy(() => import('../../frontend/src/pages/PermissionsPage'));
-const ReportsPage = React.lazy(() => import('../../frontend/src/pages/ReportsPage'));
-const AuditLogsPage = React.lazy(() => import('../../frontend/src/pages/AuditLogsPage'));
-const ComplaintsPage = React.lazy(() => import('../../frontend/src/pages/ComplaintsPage'));
-const InvoicePage = React.lazy(() => import('../../frontend/src/pages/InvoicePage'));
+const RoomsPage = React.lazy(() => import('./pages/RoomsPage'));
+const HallsPage = React.lazy(() => import('./pages/HallsPage'));
+const RoomTypesPage = React.lazy(() => import('./pages/RoomTypesPage'));
+const HallTypesPage = React.lazy(() => import('./pages/HallTypesPage'));
+const ReservationsPage = React.lazy(() => import('./pages/ReservationsPage'));
+const PaymentsPage = React.lazy(() => import('./pages/PaymentsPage'));
+const PayrollPage = React.lazy(() => import('./pages/PayrollPage'));
+const MaintenancePage = React.lazy(() => import('./pages/MaintenancePage'));
+const UsersPage = React.lazy(() => import('./pages/UsersPage'));
+const DepartmentsPage = React.lazy(() => import('./pages/DepartmentsPage'));
+const RolesPage = React.lazy(() => import('./pages/RolesPage'));
+const PermissionsPage = React.lazy(() => import('./pages/PermissionsPage'));
+const ReportsPage = React.lazy(() => import('./pages/ReportsPage'));
+const AuditLogsPage = React.lazy(() => import('./pages/AuditLogsPage'));
+const ComplaintsPage = React.lazy(() => import('./pages/ComplaintsPage'));
+const InvoicePage = React.lazy(() => import('./pages/InvoicePage'));
 
-const ChatPage = React.lazy(() => import('../../frontend/src/pages/ChatPage'));
-const HousekeepingPage = React.lazy(() => import('../../frontend/src/pages/HousekeepingPage'));
+const ChatPage = React.lazy(() => import('./pages/ChatPage'));
+const HousekeepingPage = React.lazy(() => import('./pages/HousekeepingPage'));
 
 // Restaurant / Kitchen / Room Service
-const RestaurantPage = React.lazy(() => import('../../frontend/src/pages/RestaurantPage'));
-const KitchenDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/KitchenDashboard'));
-const RoomServiceDashboard = React.lazy(() => import('../../frontend/src/pages/dashboards/RoomServiceDashboard'));
+const RestaurantPage = React.lazy(() => import('./pages/RestaurantPage'));
+const KitchenDashboard = React.lazy(() => import('./pages/dashboards/KitchenDashboard'));
+const RoomServiceDashboard = React.lazy(() => import('./pages/dashboards/RoomServiceDashboard'));
 
 // ── Layout & guards ───────────────────────────────────────────────────────────
-import ProtectedRoute, { RoleRoute, PermissionRoute } from '../../frontend/src/components/ProtectedRoute';
-import DashboardLayout from '../../frontend/src/components/DashboardLayout';
+import ProtectedRoute, { RoleRoute, PermissionRoute } from './components/ProtectedRoute';
+import DashboardLayout from './components/DashboardLayout';
 
 // ── Role groups ───────────────────────────────────────────────────────────────
 const ALL_STAFF = ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'HR', 'ACCOUNTANT', 'STAFF'];

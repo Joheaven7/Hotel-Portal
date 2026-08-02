@@ -1,4 +1,4 @@
-import { useAuthStore } from '../../../frontend/src/store/authStore';
+import { useAuthStore } from '../store/authStore';
 
 // Role mappings matched exactly from the implementation plan
 export const DEFAULT_ROLE_PERMISSIONS = {
